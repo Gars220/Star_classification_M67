@@ -1,11 +1,36 @@
-**# Proyecto final de Mintería de Datos**
+# **Proyecto final de Mintería de Datos**
 
-**# Análisis de potenciales miembros del cúmulo abierto M67 utilizando
+## **Análisis de potenciales miembros del cúmulo abierto M67 utilizando
 técnicas de Machine Learning**
 
 En este repositorio podrá encontrarse  el procedimiento realizado para
-clasificar estrellas pertenecientes a al región circular de 1.5° alrededor
-del centro del cúlmulo M67. Se descargaron dos data sets de 8000 y 18000
-miembros del servicio de Gaia DR3, el primero contiene estrellas muy cercanas
-al centroide del cúmulo, mientras que el segundo contiene una región más
-amplia.
+clasificar estrellas pertenecientes a los cúmulos Messier 41 y Messier 67,
+apoyado en las referencias de Gao (2018), donde en este estudio se realizó 
+el estudio de M67 con los datos de Gaia DR2.
+
+Aquí se hace una réplica para M67, pero utilizando los datos de Gaia DR3 y
+además se prueba el método para encontrar miembros potenciales del cúmulo
+M41 en la constelación de Canis Majoris.
+
+Primero se hizo el estudio de separar las estrellas de campo y de cúmulo por
+medio de las componentes cinemáícas: movimientos propios, coordeandas y
+paralajes, con esto se pertendía asilar una meustra más pura para poder
+entrenar un algoritmo de Gradient Boosting para clasificar ya no sólo con
+astrometría sino también con fotometría y abrir posibilidad a clasificar
+estrellas pertenecientes a la secuencia principal del cúmulo.
+
+Para ambos cúmulos se hizo el mismo procedimiento, claro ajustando el algoritmo
+dado el tamaño de las muestras para prevenir el overfitting y también un
+ajuste poco razonable. Al final se obtuvo para ambos las coordenadas de las
+estrellas pertenecientes en scatter plots y el diagrama color-magnitud
+correspondiente a cada cúmulo.
+
+Para correr el código es importante clonar el repositorio con los archivos .fits
+aquí presentes, deben descargarse para poder acceder a los datos. Los archivos
+que primero deben ejecutarse son los gmm, Gaussian Mixtures, y luego estos
+generan los .fits que contienen las muestras "más puras" para hacer la
+selección y entrenamiento del algoritmo de Gradient Boosting.
+
+Desarrollado por:
+
+Gabriel Rodríguez Suárez.
